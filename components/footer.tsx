@@ -35,7 +35,7 @@ export function Footer() {
 						<p className="text-sm font-medium text-foreground">Resources</p>
 						<div className="space-y-2 text-sm text-foreground/70">
 							<a
-								href="https://drive.google.com/file/d/16F8EpfJHYkOnwoCmWzu-NZPXSNzY_C6h/view?usp=sharing"
+								href="https://drive.google.com/file/d/1Pmc_2k_uoMGJx3jxsOyF4N6_mYZo3tSZ/view?usp=sharing"
 								className="block hover:text-foreground transition-colors"
 							>
 								Resume
