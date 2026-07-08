@@ -3,6 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { Allura } from "next/font/google";
+
+const allura = Allura({
+	subsets: ["latin"],
+	weight: ["400"],
+});
 
 export function Header() {
 	const [isOpen, setIsOpen] = useState(false);
@@ -11,15 +17,18 @@ export function Header() {
 		{ label: "About", href: "#about" },
 		{ label: "Skills", href: "#skills" },
 		{ label: "Projects", href: "#projects" },
-		{ label: "Contact", href: "#contact" },
+		// { label: "Contact", href: "#contact" },
 	];
 
 	return (
-		<header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-			<nav className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
-				<div className="flex items-center justify-between">
-					<Link href="#" className="text-2xl font-bold text-foreground">
-						VIOLINA
+		<header className="sticky top-0 z-50 h-20 border-b border-border bg-background/95 backdrop-blur">
+			<nav className="mx-auto flex h-full max-w-6xl items-center px-4 sm:px-6 lg:px-8">
+				<div className="flex w-full items-center justify-between">
+					<Link
+						href="#"
+						className={`${allura.className} text-4xl font-bold text-foreground`}
+					>
+						Violina
 					</Link>
 
 					{/* Desktop Navigation */}
@@ -53,7 +62,7 @@ export function Header() {
 
 				{/* Mobile Navigation */}
 				{isOpen && (
-					<div className="mt-4 flex flex-col gap-4 md:hidden">
+					<div className="absolute left-0 right-0 top-20 flex flex-col gap-4 border-b border-border bg-background/95 px-4 py-4 backdrop-blur md:hidden">
 						{navItems.map((item) => (
 							<Link
 								key={item.href}
